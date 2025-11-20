@@ -6,7 +6,7 @@ An AI-powered chatbot that answers questions about the Absolvement game using th
 
 - 💬 Real-time chat interface with streaming responses
 - 🎮 Comprehensive game knowledge from `card_list_filtered.txt`
-- 🆓 Uses OpenRouter with free Meta Llama 3.1 model
+- 🆓 Uses OpenRouter with free xAI Grok 4.1 Fast model
 - ⚡ Built with Next.js 15 and Tailwind CSS
 - 🌙 Dark mode support
 
@@ -73,7 +73,7 @@ absolvement-ai/
 
 - **Framework**: Next.js 15 (App Router)
 - **AI SDK**: Vercel AI SDK
-- **AI Model**: Meta Llama 3.1 8B (via OpenRouter, free)
+- **AI Model**: xAI Grok 4.1 Fast (via OpenRouter, free)
 - **Styling**: Tailwind CSS
 - **Language**: TypeScript
 
@@ -82,7 +82,7 @@ absolvement-ai/
 1. The chatbot loads the entire `card_list_filtered.txt` as its knowledge base
 2. When you ask a question, relevant sections are retrieved using keyword matching
 3. Only the relevant game data is sent to the AI model for efficient processing
-4. The AI (Meta Llama 3.1) processes your question against the knowledge base
+4. The AI (xAI Grok 4.1 Fast) processes your question against the knowledge base
 5. The response is streamed back in real-time to the UI
 
 ## Deployment
