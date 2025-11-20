@@ -3,11 +3,29 @@
 import { useChat } from 'ai/react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { useEffect, useRef } from 'react';
 
 export default function Chat() {
-  const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat({
+  const { messages, input, handleInputChange, handleSubmit, isLoading, error } = useChat({
     api: '/api/chat',
+    onError: (error) => {
+      console.error('Chat error:', error);
+    },
+    onResponse: (response) => {
+      console.log('Chat response received:', response.status);
+    },
   });
+
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    console.log('Messages updated:', messages.length);
+    scrollToBottom();
+  }, [messages]);
 
   return (
     <div className="flex flex-col h-screen max-w-4xl mx-auto p-4">
@@ -16,6 +34,11 @@ export default function Chat() {
         <p className="text-gray-600 dark:text-gray-400">
           Ask me anything about Absolvement game mechanics, items, skills, and more!
         </p>
+        {error && (
+          <div className="mt-2 p-2 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-200 rounded">
+            Error: {error.message}
+          </div>
+        )}
       </div>
 
       <div className="flex-1 overflow-y-auto mb-4 space-y-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
@@ -69,6 +92,8 @@ export default function Chat() {
             </div>
           </div>
         )}
+
+        <div ref={messagesEndRef} />
       </div>
 
       <form onSubmit={handleSubmit} className="flex gap-2">
