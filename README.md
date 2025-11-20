@@ -85,10 +85,20 @@ absolvement-ai/
 4. The AI (Meta Llama 3.1) processes your question against the knowledge base
 5. The response is streamed back in real-time to the UI
 
+## Deployment
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed deployment instructions.
+
+### Quick Deploy to Vercel
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/YOUR_USERNAME/absolvement-ai-chatbot&env=OPENROUTER_API_KEY&envDescription=OpenRouter%20API%20Key&envLink=https://openrouter.ai/keys)
+
+**Important:** Add your `OPENROUTER_API_KEY` environment variable in Vercel settings.
+
 ## Notes
 
 - The knowledge base is loaded once at server startup for optimal performance
 - Smart retrieval system sends only relevant sections (max 15KB) to the AI
-- OpenRouter provides free access to Meta Llama 3.1 8B Instruct model
+- OpenRouter provides free access to xAI Grok 4.1 Fast model
 - Responses are streamed for a better user experience
 - No rate limits on the free tier (fair use policy applies)
